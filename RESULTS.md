@@ -76,13 +76,12 @@ this table, but Figure 1's x-axis appears to run to several thousand).
 Result: **the asymmetric LOLA-vs-NL pairing moved much closer to Table
 4's own `(-1.54, -1.28)` (NL, LOLA), though it did not land on it
 exactly** — see Section 3a below for the full before/after numbers.
-Interestingly, the new gap is smaller-than-paper rather than the old
-gap's bigger-than-paper (this repo's LOLA agent now exploits NL *less*
-than Table 4 reports, where the old `delta=0.3` config had it exploiting
-NL *more*) — using the confirmed step size closed roughly half the
-remaining distance to Table 4's numbers rather than eliminating it,
-which is the honest result to report rather than a fully resolved
-match. `pytest tests/ -q` still passes 19/19 (no test depended on the old
+LOLA's advantage over NL is now about as large as in the paper (0.32 and
+0.20 per step for the two orders, 0.26 on average, against 0.26), where
+the old `delta=0.3` config had a far larger one (1.20). The level still
+differs: both agents earn about 0.3 more per step than in Table 4.
+(Corrected 2026-12-17: this paragraph used to say that LOLA exploits NL
+*less* here than in the paper. That compared the levels, not the gap.) `pytest tests/ -q` still passes 19/19 (no test depended on the old
 default).
 
 ## 1. The exact-LOLA second-order term — verified correct, then independently reviewed
@@ -296,12 +295,12 @@ R=-1.06(0.19). Paper's Table 4 (delta=0.5, same value used here):
 NL-Ex-vs-LOLA-Ex = (-1.54, -1.28). NL-NL and LOLA-LOLA mean rewards
 remain close to both tables' numbers. The asymmetric pairing is now
 `(-0.94 to -0.97, -1.17 to -1.26)` (LOLA, NL) versus the paper's
-`(-1.28, -1.54)` — same direction (LOLA exploits NL), but this repo's
-effect size is now *smaller* than the paper's, the mirror-image miss from
-the old `delta=0.3` config (which was *bigger* than the paper's). Using
-the confirmed step size closed roughly half the gap rather than
-eliminating it; the remainder is most likely the iteration count (not
-stated by the paper for this table) and/or genuine seed variability at
+`(-1.28, -1.54)` — same direction (LOLA exploits NL) and the same
+advantage for LOLA (0.32 and 0.20 here, 0.26 on average; 0.26 in the
+paper). The level differs: both agents earn about 0.3 more per step here.
+(Corrected 2026-12-17; this used to say that the effect was smaller than
+the paper's.) The difference in level may come from the iteration count
+(not stated by the paper for this table) and/or seed variability at
 n=50, neither isolated further. `%TFT-like` also moved closer to the
 paper's numbers as a side effect (LOLA-LOLA now 48-74% vs. the paper's
 81%, up from the old config's 50-56%) — except NL-NL, still 0% here
